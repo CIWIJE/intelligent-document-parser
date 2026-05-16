@@ -1,0 +1,29 @@
+schema:
+  contract:
+    name: "合同解析"
+    fields:
+      - name: contract_no
+        description: "合同编号"
+        pattern: "合同编号[：:]\\s*(\\w+)"
+        type: str
+        required: true
+      - name: party_a
+        description: "甲方名称"
+        pattern: "甲方[（(]名称[）)][：:]\\s*(.+)"
+        type: str
+        required: true
+      - name: party_b
+        description: "乙方名称"
+        pattern: "乙方[（(]名称[）)][：:]\\s*(.+)"
+        type: str
+        required: true
+      - name: amount
+        description: "合同金额"
+        pattern: "(?:金额|人民币)[：:]\\s*([\\d,.]+)"
+        type: float
+        required: true
+      - name: sign_date
+        description: "签订日期"
+        pattern: "签订日期[：:]\\s*(\\d{4}年\\d{1,2}月\\d{1,2}日)"
+        type: str
+        required: false
